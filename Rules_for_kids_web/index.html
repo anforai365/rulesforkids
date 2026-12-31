@@ -387,6 +387,21 @@
       max-width: 100%;
     }
 
+    .version-badge {
+      position: fixed;
+      top: .4rem;
+      right: .5rem;
+      z-index: 1000;
+      padding: .15rem .45rem;
+      border-radius: 999px;
+      background: rgba(30, 27, 75, .75);
+      color: white;
+      font-size: .65rem;
+      font-weight: 800;
+      line-height: 1.2;
+      pointer-events: none;
+    }
+
     .main-header {
       display: flex;
       align-items: center;
@@ -1014,26 +1029,53 @@
       }
 
       .sidebar {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
         width: 100%;
         min-width: unset;
-        flex-direction: row;
-        flex-wrap: wrap;
-        padding: 1rem;
+        padding: .75rem 1rem;
         gap: .5rem;
       }
 
       .sidebar-logo {
-        flex: 1;
+        grid-column: 1 / -1;
         margin-bottom: 0;
+        padding-right: 4rem;
       }
 
       .sidebar-nav {
-        flex-direction: row;
-        flex-wrap: wrap;
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: .25rem;
+      }
+
+      .nav-btn {
+        justify-content: center;
+        text-align: center;
+        padding: .55rem .25rem;
+        font-size: .8rem;
       }
 
       .sidebar-hijos {
-        display: none;
+        display: block;
+        grid-column: 1 / -1;
+        flex: none;
+        width: 100%;
+        max-height: 35vh;
+        margin-top: .25rem;
+        overflow-y: auto;
+      }
+
+      .sidebar-hijos-title {
+        margin-bottom: .4rem;
+      }
+
+      .musica-btn,
+      .logout-btn {
+        width: 100%;
+        margin: 0;
       }
     }
 
@@ -1419,6 +1461,8 @@
 <!-- Cuerpo de la página HTML, donde se renderiza el contenido dinámico de la aplicación -->
 
 <body>
+  <span class="version-badge">v1.0.1</span>
+
   <!-- Contenedor principal donde se monta la aplicación JavaScript -->
   <div id="app">
     <!-- Mensaje de carga inicial mientras se inicializa la aplicación -->
